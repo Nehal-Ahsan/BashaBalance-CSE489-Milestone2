@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="18dp" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Monthly overview" android:textSize="24sp" android:textStyle="bold"
+            android:textColor="@color/ink"/>
+        <TextView android:id="@+id/textMonth" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/muted"
+            android:textSize="14sp" android:layout_marginBottom="16dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_hero">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Total recorded expenses + meals" android:textColor="#DFF7ED" android:textSize="14sp"/>
+            <TextView android:id="@+id/textGrandTotal" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="৳0"
+                android:textStyle="bold" android:textSize="31sp" android:textColor="@color/white"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+        <TextView android:id="@+id/textStatistics" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="18dp"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_card"
+            android:textColor="@color/ink" android:textSize="15sp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Roommate breakdown" android:textSize="19sp"
+            android:textStyle="bold" android:textColor="@color/ink"
+            android:layout_marginTop="24dp" android:layout_marginBottom="9dp"/>
+        <LinearLayout android:id="@+id/containerSummary" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnLogout"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="30dp" android:text="Log out"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Milestone 2: expense and meal totals are recorded charges; payment settlement is planned for the final version."
+            android:layout_marginTop="8dp" android:textColor="@color/muted" android:textSize="12sp"/>
+    </LinearLayout>
+</ScrollView>

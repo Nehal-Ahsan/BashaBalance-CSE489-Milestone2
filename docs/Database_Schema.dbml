@@ -1,0 +1,54 @@
+Project BashaBalance_Milestone2 {
+  database_type: 'SQLite'
+  Note: 'Actual implemented Room schema (Milestone 2)'
+}
+
+Table users {
+  id bigint [pk, increment]
+  name text [not null]
+  email text [not null, unique]
+  apartmentName text [not null]
+  passwordSalt text [not null]
+  passwordHash text [not null]
+}
+Table roommates {
+  id bigint [pk, increment]
+  ownerId bigint [not null, ref: > users.id]
+  name text [not null]
+  phone text [not null]
+  joinedOn text [not null]
+  active boolean [not null]
+}
+Table meal_sessions {
+  id bigint [pk, increment]
+  ownerId bigint [not null, ref: > users.id]
+  day text [not null]
+  mealType text [not null, note: 'Breakfast / Lunch / Dinner']
+  ratePaisa bigint [not null]
+  indexes {
+    (ownerId, day, mealType) [unique]
+  }
+}
+Table meal_attendance {
+  sessionId bigint [pk, ref: > meal_sessions.id]
+  roommateId bigint [pk, ref: > roommates.id]
+  present boolean [not null]
+}
+Table expenses {
+  id bigint [pk, increment]
+  ownerId bigint [not null, ref: > users.id]
+  title text [not null]
+  category text [not null]
+  amountPaisa bigint [not null]
+  day text [not null]
+  splitType text [not null]
+  previousReading double
+  currentReading double
+  unitRatePaisa bigint
+}
+Table expense_shares {
+  expenseId bigint [pk, ref: > expenses.id]
+  roommateId bigint [pk, ref: > roommates.id]
+  amountPaisa bigint [not null]
+  weightDays int [not null]
+}
